@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprendre LangSmith | Le Tableau de Bord de l'IA</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #f59e0b; /* Orange pour LangSmith */
+            --secondary: #38bdf8;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+            --code-bg: #000000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #78350f 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header h1 { font-size: 3rem; margin-bottom: 10px; }
+        header p { color: var(--primary); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+
+        .container { max-width: 900px; margin: -40px auto 60px; padding: 0 20px; }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 { color: var(--primary); margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 15px; }
+
+        .highlight {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px dashed var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+        .grid-item {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        code {
+            background: var(--code-bg);
+            color: #fbbf24;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            color: #38bdf8;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+        }
+
+        footer { text-align: center; padding: 40px; color: var(--text-dim); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>Observabilité & Débogage</p>
+        <h1>Guide LangSmith</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="section-card">
+            <h2>🔎 1. Qu'est-ce que LangSmith ?</h2>
+            <p>
+                <strong>LangSmith</strong> est une plateforme qui permet de "voir" ce qui se passe à l'intérieur de vos applications IA (comme les chatbots). 
+                C'est l'outil de <strong>traçage</strong> et de <strong>test</strong> officiel de l'écosystème LangChain.
+            </p>
+            <div class="highlight">
+                <strong>Analogie simple :</strong> Si coder un chatbot est comme piloter un avion dans le noir, LangSmith est votre <strong>radar</strong> et votre <strong>boîte noire</strong>. Il enregistre chaque décision prise par l'IA.
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>🚀 2. Pourquoi est-ce important ?</h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <h3>Visibilité</h3>
+                    <p>Vous voyez exactement quel texte (Prompt) a été envoyé à l'IA et ce qu'elle a répondu mot pour mot.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Performance</h3>
+                    <p>Vous pouvez mesurer le temps que met chaque étape de votre code à s'exécuter.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Coût</h3>
+                    <p>LangSmith calcule automatiquement le nombre de tokens utilisés et le prix que cela vous coûte.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Débogage</h3>
+                    <p>Si l'IA donne une mauvaise réponse, vous pouvez retrouver l'étape exacte où elle a fait une erreur de raisonnement.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>🏗️ 3. Dans quel type de projet ?</h2>
+            <ul>
+                <li style="margin-bottom: 10px;"><strong>Agents complexes :</strong> Lorsque votre IA doit chercher des infos sur le Web ou dans des documents.</li>
+                <li style="margin-bottom: 10px;"><strong>Production :</strong> Dès que des utilisateurs réels parlent à votre bot, pour surveiller la qualité.</li>
+                <li style="margin-bottom: 10px;"><strong>Optimisation :</strong> Pour comparer deux modèles d'IA (ex: Llama 3 vs GPT-4) et voir lequel est le plus efficace.</li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>💻 4. Comment l'activer en Python ?</h2>
+            <p>L'utilisation est très simple. Il suffit de définir des <strong>variables d'environnement</strong> dans votre code Python :</p>
+            <div class="code-block">
+                os.environ["LANGCHAIN_TRACING_V2"] = "true"<br>
+                os.environ["LANGCHAIN_API_KEY"] = "votre_cle_ici"<br>
+                os.environ["LANGCHAIN_PROJECT"] = "Mon_Chatbot_Projet"
+            </div>
+            <p style="margin-top: 15px;">
+                Une fois ces lignes ajoutées, chaque appel à une IA via LangChain sera automatiquement envoyé sur le site de LangSmith pour être analysé.
+            </p>
+        </div>
+
+        <div class="section-card" style="border-bottom: 4px solid var(--primary);">
+            <h2>🏁 Conclusion</h2>
+            <p>
+                LangSmith transforme le développement d'IA de "suppositions" en "science". C'est l'outil qui vous permet de garantir que votre chatbot est <strong>fiable</strong>, <strong>rapide</strong> et <strong>économique</strong>.
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Apprendre l'IA avec CORE-AI</p>
+    </footer>
+
+</body>
+</html>
